@@ -1,0 +1,52 @@
+/* ------------------------------------------------------------------
+   Vivah's Sandesh — print-only output.
+   The invitation is mounted in a portal at #print-root so the entire
+   application chrome can be removed from the printed page.
+------------------------------------------------------------------- */
+
+#print-root {
+  display: none;
+}
+
+@page {
+  size: 8in 10in;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 8in;
+    height: 10in;
+    background: #ffffff !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block !important;
+    width: 8in;
+    height: 10in;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #print-root .print-scale {
+    width: 1080px;
+    height: 1350px;
+    transform: scale(0.7111111);
+    transform-origin: top left;
+  }
+
+  #print-root .invitation-canvas {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
